@@ -3,6 +3,8 @@ import Modal from "./Modal";
 import { useState } from "react";
 
 export default function LoanForm() {
+  const [errorMessage, setErrorMessage] = useState(null);
+  const [showModal, setShowModal] = useState(false);
   const [loanInputs, setLoanInputs] = useState({
     name: "",
     phoneNumber: "",
@@ -18,10 +20,30 @@ export default function LoanForm() {
 
   function handleFormSubmit(e) {
     e.preventDefault();
+    setErrorMessage(null);
+    if (loanInputs.age < 18) {
+      setErrorMessage("You must be at least 18 years old to request a loan.");
+    } else if (
+      loanInputs.phoneNumber.length < 10 ||
+      loanInputs.phoneNumber.length > 12
+    ) {
+      setErrorMessage("Please enter a valid phone number.");
+    }
+    setShowModal(true);
+  }
+
+  function handleDivClick() {
+    if (showModal) {
+      setShowModal(false);
+    }
   }
 
   return (
-    <div className="flex" style={{ flexDirection: "column" }}>
+    <div
+      onClick={handleDivClick}
+      className="flex"
+      style={{ flexDirection: "column" }}
+    >
       <form id="loan-form" className="flex" style={{ flexDirection: "column" }}>
         <h1>Requesting a Loan</h1>
         <hr />
@@ -80,7 +102,7 @@ export default function LoanForm() {
           Submit
         </button>
       </form>
-      {/* <Modal /> */}
+      <Modal isVisable={showModal} errorMessage={errorMessage} />
     </div>
   );
 }
