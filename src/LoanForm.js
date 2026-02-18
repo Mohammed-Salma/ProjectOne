@@ -10,6 +10,16 @@ export default function LoanForm() {
     isEmployee: false,
     salary: "",
   });
+
+  const btnIsDisabled =
+    loanInputs.name === "" ||
+    loanInputs.phoneNumber === "" ||
+    loanInputs.age === "";
+
+  function handleFormSubmit(e) {
+    e.preventDefault();
+  }
+
   return (
     <div className="flex" style={{ flexDirection: "column" }}>
       <form id="loan-form" className="flex" style={{ flexDirection: "column" }}>
@@ -47,7 +57,6 @@ export default function LoanForm() {
           onChange={(e) =>
             setLoanInputs({ ...loanInputs, isEmployee: e.target.checked })
           }
-          
         />
 
         <label>Salary:</label>
@@ -56,13 +65,20 @@ export default function LoanForm() {
           onChange={(e) =>
             setLoanInputs({ ...loanInputs, salary: e.target.value })
           }
-        > 
+        >
           <option>less than 500$</option>
           <option>500$ - 2000$</option>
           <option>more than 2000$</option>
         </select>
 
-        <button id="submit-loan-btn">Submit</button>
+        <button
+          className={btnIsDisabled ? "disabled" : ""}
+          id="submit-loan-btn"
+          onClick={handleFormSubmit}
+          disabled={btnIsDisabled}
+        >
+          Submit
+        </button>
       </form>
       {/* <Modal /> */}
     </div>
